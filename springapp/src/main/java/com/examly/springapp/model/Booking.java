@@ -2,38 +2,48 @@ package com.examly.springapp.model;
 
 import jakarta.persistence.*;
 import lombok.*;
-
+import java.math.BigDecimal;
 import java.time.LocalDate;
-import java.time.LocalDateTime;
 
 @Entity
+@Table(name = "bookings")
 @Data
-@AllArgsConstructor
 @NoArgsConstructor
+@AllArgsConstructor
+@Builder
 public class Booking {
+
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
-    private Long bookingId;
+    private Long id;
 
+    // Foreign key to User
     @ManyToOne
-    @JoinColumn(name = "room_id")
+    @JoinColumn(name = "user_id", nullable = false)
+    private User user;
+
+    // Foreign key to Room
+    @ManyToOne
+    @JoinColumn(name = "room_id", nullable = false)
     private Room room;
 
-    private String guestName;
-    private String guestEmail;
+    @Column(name = "check_in_date", nullable = false)
     private LocalDate checkInDate;
+
+    @Column(name = "check_out_date", nullable = false)
     private LocalDate checkOutDate;
-    private Double totalPrice;
-    private String status;   // PENDING, APPROVED, REJECTED
-    private LocalDateTime createdAt = LocalDateTime.now();
-    public void setCustomerName(String guestName) {
-        // TODO Auto-generated method stub
-        this.guestName = guestName;
-        throw new UnsupportedOperationException("Unimplemented method 'setCustomerName'");
-    }
-    public void setCustomerEmail(String guestEmail) {
-        // TODO Auto-generated method stub
-        this.guestEmail = guestEmail;
-        throw new UnsupportedOperationException("Unimplemented method 'setCustomerEmail'");
+
+    @Enumerated(EnumType.STRING)
+    @Column(nullable = false, length = 20)
+    private Status status;
+
+    @Column(name = "total_price", precision = 10, scale = 2, nullable = false)
+    private BigDecimal totalPrice;
+
+    @Column(name = "payment_id", length = 255)
+    private String paymentId;
+
+    public enum Status {
+        PENDING, CONFIRMED, CANCELED
     }
 }

@@ -1,7 +1,8 @@
 package com.examly.springapp.repository;
 
-import com.examly.springapp.model.Booking;
 import org.springframework.data.jpa.repository.JpaRepository;
+
+import com.examly.springapp.model.Booking;
 
 public interface BookingRepository extends JpaRepository<Booking, Long> {
 }

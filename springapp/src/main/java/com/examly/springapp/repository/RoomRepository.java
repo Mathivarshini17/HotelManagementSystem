@@ -1,10 +1,11 @@
 package com.examly.springapp.repository;
 
-import com.examly.springapp.model.Room;
 import org.springframework.data.jpa.repository.JpaRepository;
 
-import java.util.List;
+import com.examly.springapp.model.Room;
+
+import java.util.Optional;
 
 public interface RoomRepository extends JpaRepository<Room, Long> {
-    List<Room> findByAvailableTrue();
+    Optional<Room> findByRoomNumber(String roomNumber);
 }
